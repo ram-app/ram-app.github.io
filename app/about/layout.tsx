@@ -1,5 +1,12 @@
 import { Metadata } from 'next';
-import { absoluteUrl, OG_IMAGE_PATH, siteUrl } from '@/lib/site-config';
+import {
+  absoluteUrl,
+  OG_IMAGE_HEIGHT,
+  OG_IMAGE_PATH,
+  OG_IMAGE_TYPE,
+  OG_IMAGE_WIDTH,
+  siteUrl,
+} from '@/lib/site-config';
 
 const aboutOgDescription =
   'About Ram Surat — Frontend Developer with 3 years across web and mobile. Phantasm Solutions Pvt Ltd: leads 5+ frontend teams on ERP, e-commerce, and React Native. Masai School graduate; Computer Science from Sams Institute of Technologies.';
@@ -29,10 +36,10 @@ export const metadata: Metadata = {
     images: [
       {
         url: absoluteUrl(OG_IMAGE_PATH),
-        width: 1200,
-        height: 630,
+        width: OG_IMAGE_WIDTH,
+        height: OG_IMAGE_HEIGHT,
         alt: "Ram Surat — Frontend Developer, Web & Mobile",
-        type: 'image/png',
+        type: OG_IMAGE_TYPE,
       },
     ],
   },

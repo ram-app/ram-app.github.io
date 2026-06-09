@@ -4,7 +4,14 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { OG_IMAGE_PATH, ogImageAbsoluteUrl, siteUrl } from "@/lib/site-config";
+import {
+  OG_IMAGE_HEIGHT,
+  OG_IMAGE_PATH,
+  OG_IMAGE_TYPE,
+  OG_IMAGE_WIDTH,
+  ogImageAbsoluteUrl,
+  siteUrl,
+} from "@/lib/site-config";
 
 const pacifico = Pacifico({
   weight: '400',
@@ -30,10 +37,8 @@ const robotoMono = Roboto_Mono({
 const ogDescription =
   "Frontend Developer with 3 years of hands-on frontend experience across web and mobile. Phantasm Solutions Pvt Ltd: leading 5+ frontend teams on ERP, e-commerce, and React Native apps. Proficient in React.js, Next.js, JavaScript, Firebase, and performance-focused UI.";
 
-/** Local file: public/Gemini_Generated_Image_ghxrhkghxrhkghxr.png → live: https://ram-surat.dev/… (via siteUrl + OG_IMAGE_PATH) */
+/** Local file: public/ram-surat.jpeg → live: https://ram-surat.dev/ram-surat.jpeg */
 const ogShareImage = ogImageAbsoluteUrl;
-const ogImageWidth = 1200;
-const ogImageHeight = 630;
 
 export const metadata: Metadata = {
   // Site origin only. Open Graph `images[].url` uses OG_IMAGE_PATH; Next joins this + path → full image URL.
@@ -135,10 +140,10 @@ export const metadata: Metadata = {
     images: [
       {
         url: OG_IMAGE_PATH,
-        width: ogImageWidth,
-        height: ogImageHeight,
+        width: OG_IMAGE_WIDTH,
+        height: OG_IMAGE_HEIGHT,
         alt: "Ram Surat — Frontend Developer, Web & Mobile, 3+ years experience",
-        type: "image/png",
+        type: OG_IMAGE_TYPE,
       },
     ],
   },
@@ -150,8 +155,8 @@ export const metadata: Metadata = {
     site: "@ramsurat",
     images: {
       url: OG_IMAGE_PATH,
-      width: ogImageWidth,
-      height: ogImageHeight,
+      width: OG_IMAGE_WIDTH,
+      height: OG_IMAGE_HEIGHT,
       alt: "Ram Surat — Frontend Developer, Web & Mobile",
     },
   },
@@ -312,9 +317,9 @@ export default function RootLayout({
         <meta name="theme-color" content="#667eea" />
         <meta property="og:image" content={ogShareImage} />
         <meta property="og:image:secure_url" content={ogShareImage} />
-        <meta property="og:image:type" content="image/png" />
-        <meta property="og:image:width" content={String(ogImageWidth)} />
-        <meta property="og:image:height" content={String(ogImageHeight)} />
+        <meta property="og:image:type" content={OG_IMAGE_TYPE} />
+        <meta property="og:image:width" content={String(OG_IMAGE_WIDTH)} />
+        <meta property="og:image:height" content={String(OG_IMAGE_HEIGHT)} />
         <meta name="twitter:image" content={ogShareImage} />
         <script
           type="application/ld+json"
