@@ -1,5 +1,12 @@
 import { Metadata } from 'next';
-import { absoluteUrl, OG_IMAGE_PATH, siteUrl } from '@/lib/site-config';
+import {
+  absoluteUrl,
+  OG_IMAGE_HEIGHT,
+  OG_IMAGE_PATH,
+  OG_IMAGE_TYPE,
+  OG_IMAGE_WIDTH,
+  siteUrl,
+} from '@/lib/site-config';
 
 const experienceOgDescription =
   'Professional experience: Frontend Developer at Phantasm Solutions Pvt Ltd — 3 years of frontend work across web and mobile, leading 5+ teams on enterprise ERP, e-commerce platforms, and React Native applications. Earlier: Masai School full-stack program; Sams Institute of Technologies (CSE).';
@@ -31,10 +38,10 @@ export const metadata: Metadata = {
     images: [
       {
         url: absoluteUrl(OG_IMAGE_PATH),
-        width: 1200,
-        height: 630,
+        width: OG_IMAGE_WIDTH,
+        height: OG_IMAGE_HEIGHT,
         alt: "Ram Surat — Experience, Phantasm Solutions",
-        type: 'image/png',
+        type: OG_IMAGE_TYPE,
       },
     ],
   },

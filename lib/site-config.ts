@@ -19,24 +19,25 @@ export function absoluteUrl(path: string) {
 }
 
 /**
- * Social preview image: keep the file in `/public` next to this repo.
- * Local path: `public/Gemini_Generated_Image_ghxrhkghxrhkghxr.png`
- * Live URL:    `{siteUrl}/Gemini_Generated_Image_ghxrhkghxrhkghxr.png`
- * e.g.         `https://ram-surat.dev/Gemini_Generated_Image_ghxrhkghxrhkghxr.png`
+ * Social preview image: served from `/public/ram-surat.jpeg`.
+ * Source asset: `app/assets/photos/ram-surat.jpeg`
+ * Live URL:     `{siteUrl}/ram-surat.jpeg`
  *
- * In Next.js metadata, you can pass this path as `url` on `openGraph.images`
+ * In Next.js metadata, pass this path as `url` on `openGraph.images`
  * together with `metadataBase: new URL(siteUrl)` — Next resolves the full URL.
  */
-export const OG_IMAGE_PATH =
-  '/Gemini_Generated_Image_ghxrhkghxrhkghxr.png' as const;
+export const OG_IMAGE_PATH = '/ram-surat.jpeg' as const;
+
+export const OG_IMAGE_WIDTH = 2162;
+export const OG_IMAGE_HEIGHT = 2560;
+export const OG_IMAGE_TYPE = 'image/jpeg' as const;
 
 /** Absolute OG image URL (for JSON-LD, manual meta tags, sharing debuggers). */
 export const ogImageAbsoluteUrl = absoluteUrl(OG_IMAGE_PATH);
 
-/** Preferred size for OG hints; change if your PNG dimensions differ. */
 export const defaultOgImage = {
   url: ogImageAbsoluteUrl,
-  width: 1200,
-  height: 630,
-  type: 'image/png',
+  width: OG_IMAGE_WIDTH,
+  height: OG_IMAGE_HEIGHT,
+  type: OG_IMAGE_TYPE,
 } as const;
